@@ -1,0 +1,2 @@
+SELECT * FROM full_view
+ORDER BY 1,2;

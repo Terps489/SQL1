@@ -1,0 +1,18 @@
+--1
+BEGIN;
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+--2
+BEGIN;
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+--1
+SELECT SUM(rating) FROM pizzeria;
+--2
+UPDATE pizzeria 
+SET rating = 5.0
+WHERE pizzeria.name = 'Pizza Hut';
+COMMIT;
+--1
+SELECT SUM(rating) FROM pizzeria;
+COMMIT;
+--1/2
+SELECT SUM(rating) FROM pizzeria;
